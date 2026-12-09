@@ -3,7 +3,11 @@ import json
 import matplotlib.pyplot as plt
 
 
+<<<<<<< HEAD
 xp_folder = os.path.join('/home/es119256/dados/repos/nes-music-gen/xp_nlm_nes_dset_v0dot7')
+=======
+xp_folder = os.path.join('./', "xp_jamendo_full_5e-4")
+>>>>>>> 01d0aa512b253306ffe8ed13493df34913e17d0a
 fig_path = os.path.join(xp_folder, "losses.png")
 data_path = os.path.join(xp_folder, "losses.json")
 
@@ -40,9 +44,15 @@ if overfit_epoch is not None:
         horizontalalignment='center',
         weight='medium'
     )
+<<<<<<< HEAD
     plt.title('Training and Testing Loss NLM', fontsize=14, pad=15)
 else:
     plt.title('Training and Testing Loss NLM', fontsize=14, pad=15)
+=======
+    plt.title('Train/Test Loss lr=5e-4 cond. drop=30%', fontsize=14, pad=15)
+else:
+    plt.title('Training and Testing Loss (No Overfitting Detected)', fontsize=14, pad=15)
+>>>>>>> 01d0aa512b253306ffe8ed13493df34913e17d0a
 
 
 # --- 4. CLEAN & DYNAMIC X-AXIS CONFIGURATION ---

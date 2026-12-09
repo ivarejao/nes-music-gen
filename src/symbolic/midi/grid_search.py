@@ -121,7 +121,11 @@ def pre_comp_grid_search(dataset_root, decoder_size, search_dir, checkpoint_path
         pad_token_id = PADDING_TKN,
         bos_token_id = BOS_TKN,
         eos_token_id = EOS_TKN,
+<<<<<<< HEAD
         max_seq_len = 3_000,
+=======
+        max_seq_len = 6_000,
+>>>>>>> 01d0aa512b253306ffe8ed13493df34913e17d0a
         conditioner_d_model=768,
         model_size = decoder_size,
     ).cuda()

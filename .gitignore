@@ -222,4 +222,12 @@ data/temp_bpe_corpus/
 
 dataset/
 grid_search/
-xps/
+
+cmd/
+*.out
+*.err
+*.json
+*.pth
+*.wav
+*.mp3
+*.png

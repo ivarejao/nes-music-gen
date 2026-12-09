@@ -165,10 +165,19 @@ if __name__ == "__main__":
     set_seed()
 
     pre_comp_grid_search(
+<<<<<<< HEAD
         audio_secs=30,
         dataset_class=NESAudioDataset,
         dataset_root=DATASET_ROOT_NES,
         decoder_size=MusicGenSize.SMALL,
         search_dir='/home/es119256/dados/repos/nes-music-gen/grid_search/audio_scratch',
         checkpoint_path='/home/es119256/dados/repos/nes-music-gen/xp_audio_dset_v0dot8/checkpoints/checkpoint_best.pth'
+=======
+        audio_secs=60,
+        dataset_class=NESAudioDataset,
+        dataset_root=DATASET_ROOT_NES,
+        decoder_size=MusicGenSize.SMALL,
+        search_dir='/home/es119256/dados/repos/nes-music-gen/grid_search/audio',
+        checkpoint_path='/home/es119256/dados/repos/nes-music-gen/xp_audio_PRE_TRAIN_dset_v0dot8/checkpoints/checkpoint_best.pth'
+>>>>>>> 01d0aa512b253306ffe8ed13493df34913e17d0a
     )
