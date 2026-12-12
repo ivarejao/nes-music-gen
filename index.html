@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
     <meta
       name="citation_title"
       content="Text-to-Music Models for Chiptune Video Game Music Generation"
@@ -18,166 +19,1165 @@
     <title>Text-to-Music Models for Chiptune Video Game Music Generation</title>
     <style>
       :root {
+        --navy: #1b1f3b;
+        --yellow: #ffd84d;
+        --card: #f4f5fa;
+        --p1: #e4572e;
+        --p2: #2e86ab;
+        --tr: #3bb273;
+        --no: #7d5ba6;
+        --p1-d: #ba4725;
+        --p2-d: #266e8c;
+        --tr-d: #247a4d;
+        --no-d: #664b88;
+        --sans: "Helvetica Neue", Arial, sans-serif;
+        --mono: "DejaVu Sans Mono", Menlo, monospace;
         color-scheme: light;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system,
-          BlinkMacSystemFont, "Segoe UI", sans-serif;
-        color: #172033;
-        background: #f3f6fb;
       }
 
       * {
         box-sizing: border-box;
       }
 
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
       body {
-        min-height: 100vh;
         margin: 0;
-        display: grid;
-        place-items: center;
-        padding: 2rem 1rem;
-      }
-
-      main {
-        width: min(100%, 860px);
-        padding: clamp(2rem, 7vw, 4.5rem);
         background: #fff;
-        border: 1px solid #e3e9f2;
-        border-radius: 20px;
-        box-shadow: 0 24px 70px rgb(23 32 51 / 8%);
+        color: var(--navy);
+        font-family: var(--sans);
+        font-size: 18px;
+        line-height: 1.55;
+        font-weight: 400;
       }
 
-      .eyebrow {
-        margin: 0 0 1.25rem;
-        color: #5368d8;
-        font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        max-width: 700px;
+      h1,
+      h2,
+      h3,
+      h4,
+      p,
+      ul,
+      blockquote,
+      figure {
         margin: 0;
-        font-size: clamp(2rem, 5vw, 3.4rem);
-        letter-spacing: -0.045em;
-        line-height: 1.1;
-      }
-
-      .authors {
-        margin: 2.5rem 0 1.5rem;
-        font-size: 1.05rem;
-        line-height: 2;
-      }
-
-      .author {
-        white-space: nowrap;
-      }
-
-      .author + .author::before {
-        content: "·";
-        margin: 0 0.45rem;
-        color: #9aa5b7;
       }
 
       sup {
-        color: #5368d8;
-        font-size: 0.72em;
+        font-size: 0.7em;
+        line-height: 0;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--navy);
+        outline-offset: 3px;
+      }
+
+      .wrap {
+        width: min(100% - 2.5rem, 960px);
+        margin-inline: auto;
+      }
+
+      .site-header {
+        background: var(--navy);
+        color: #fff;
+        padding: 2.6rem 0 2.2rem;
+      }
+
+      .site-header :focus-visible {
+        outline-color: var(--yellow);
+      }
+
+      .site-header h1 {
+        font-size: clamp(1.85rem, 5.2vw, 54px);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.01em;
+        max-width: 22ch;
+      }
+
+      .authors {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 1.3rem;
+        margin-top: 1.3rem;
+        font-size: 19px;
         font-weight: 600;
       }
 
-      .affiliations {
-        padding-top: 1.5rem;
-        border-top: 1px solid #e8edf4;
+      .authors span {
+        white-space: nowrap;
       }
 
-      .affiliations p {
-        margin: 0.55rem 0;
-        color: #536075;
-        line-height: 1.65;
+      .affil {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        margin-top: 0.9rem;
+        font-size: 16px;
+        line-height: 1.45;
+        opacity: 0.88;
       }
 
-      .affiliation-mark {
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.9rem;
+        margin-top: 1.5rem;
+      }
+
+      .badge {
+        background: var(--yellow);
+        color: var(--navy);
+        border: 2px solid var(--navy);
+        padding: 0.3rem 0.6rem;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .btn {
         display: inline-block;
-        min-width: 1.4rem;
-        color: #172033;
+        background: #fff;
+        color: var(--navy);
+        border: 3px solid var(--navy);
+        box-shadow: 4px 4px 0 var(--yellow);
+        padding: 0.4rem 1.1rem;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background: var(--yellow);
+      }
+
+      .btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--yellow);
+      }
+
+      .pixels {
+        display: block;
+        width: 100%;
+        height: 8px;
+      }
+
+      main {
+        padding: 2.6rem 0 3.5rem;
+      }
+
+      .yellow {
+        background: var(--yellow);
+        border: 3px solid var(--navy);
+        box-shadow: 6px 6px 0 var(--navy);
+        padding: 1.2rem 1.4rem;
+        margin: 0 6px 6px 0;
+      }
+
+      .yellow h2 {
+        font-size: 26px;
+        font-weight: 800;
+        margin-bottom: 0.35rem;
+      }
+
+      .yellow p {
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      .tabs {
+        display: flex;
+        margin: 2.4rem 0 1.6rem;
+      }
+
+      .tab {
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        padding: 0.6rem 1.5rem;
+        background: #fff;
+        color: var(--navy);
+        border: 3px solid var(--navy);
+        cursor: pointer;
+      }
+
+      .tab + .tab {
+        margin-left: -3px;
+      }
+
+      .tab[aria-selected="true"] {
+        background: var(--navy);
+        color: #fff;
+        position: relative;
+        z-index: 1;
+      }
+
+      .tab[aria-selected="false"]:hover {
+        background: var(--card);
+      }
+
+      .lede {
+        font-size: 18px;
+        margin-bottom: 1.4rem;
+        max-width: 70ch;
+      }
+
+      .slide {
+        background: var(--card);
+        border-top: 6px solid var(--navy);
+        padding: 1.2rem 1.4rem 1.4rem;
+        animation: slide-in 180ms ease-out;
+      }
+
+      .slide[hidden] {
+        display: none;
+      }
+
+      @keyframes slide-in {
+        from {
+          opacity: 0;
+          transform: translateX(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .slide h3 {
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .slide h3 i {
         font-weight: 700;
       }
 
-      .shared-authorship {
-        margin-top: 1.2rem !important;
-        color: #34415b !important;
-        font-size: 0.94rem;
+      .meta {
+        font-size: 16px;
+        color: #4a4f6b;
+        margin: 0.15rem 0 1rem;
       }
 
-      .contact {
-        margin-top: 1rem !important;
-        font-size: 0.9rem;
-        overflow-wrap: anywhere;
+      .cover-wrap {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 1.2rem;
       }
 
-      a {
-        color: #4358c7;
-        text-decoration-color: #bac3f1;
-        text-underline-offset: 0.2em;
+      .cover {
+        display: block;
+        max-height: 260px;
+        max-width: 100%;
+        width: auto;
+        border: 3px solid var(--navy);
+        background: #fff;
+        object-fit: contain;
+        image-rendering: pixelated;
       }
 
-      a:hover {
-        text-decoration-color: currentColor;
+      .cover-ph {
+        display: grid;
+        place-items: center;
+        width: 200px;
+        height: 200px;
+        padding: 0.8rem;
+        background: var(--navy);
+        color: #fff;
+        border: 3px solid var(--navy);
+        font-size: 15px;
+        font-weight: 700;
+        text-align: center;
       }
 
-      @media (max-width: 520px) {
-        .author {
-          white-space: normal;
+      .rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .tag {
+        flex: none;
+        width: 152px;
+        padding: 0.35rem 0.5rem;
+        background: var(--navy);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .tag-p1 {
+        background: var(--p1);
+      }
+
+      .tag-p2 {
+        background: var(--p2);
+      }
+
+      .tag-tr {
+        background: var(--tr);
+        color: var(--navy);
+      }
+
+      .row audio {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: 100%;
+        height: 40px;
+      }
+
+      .rule {
+        border: 0;
+        border-top: 2px solid #c9cce0;
+        margin: 0.35rem 0 0;
+      }
+
+      .rows-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #4a4f6b;
+        margin: 0.1rem 0 0.1rem;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.8rem;
+        margin-top: 1.2rem;
+      }
+
+      .nav-btn {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: #fff;
+        color: var(--navy);
+        border: 3px solid var(--navy);
+        box-shadow: 3px 3px 0 var(--navy);
+        font-family: inherit;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .nav-btn:hover {
+        background: var(--yellow);
+      }
+
+      .nav-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 1px 1px 0 var(--navy);
+      }
+
+      .counter {
+        font-size: 16px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        min-width: 6ch;
+      }
+
+      .dots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-left: auto;
+      }
+
+      .dot {
+        width: 16px;
+        height: 16px;
+        padding: 0;
+        background: #fff;
+        border: 2px solid var(--navy);
+        cursor: pointer;
+      }
+
+      .dot[aria-current="true"] {
+        background: var(--navy);
+      }
+
+      .empty {
+        background: var(--card);
+        border-top: 6px solid var(--navy);
+        padding: 1.2rem 1.4rem;
+        font-size: 18px;
+      }
+
+      .method {
+        background: var(--card);
+        border-top: 6px solid var(--navy);
+        padding: 1.6rem 1.4rem 1.8rem;
+      }
+
+      .m-top {
+        display: grid;
+        grid-template-columns: 48% 48%;
+        gap: 4%;
+        align-items: stretch;
+      }
+
+      .m-col {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .m-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        flex: 1;
+        background: #fff;
+        border: 3px solid var(--navy);
+        padding: 1rem 1.1rem;
+      }
+
+      .m-h {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .m-example {
+        font-size: 19px;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+      }
+
+      .chip {
+        font-size: 14px;
+        font-weight: 500;
+        padding: 0.06rem 0.4rem;
+        background: var(--navy);
+        color: #fff;
+        border-radius: 0.25rem;
+      }
+
+      .chip.game {
+        background: var(--yellow);
+        color: var(--navy);
+        font-weight: 700;
+        box-shadow: inset 0 0 0 2px var(--navy);
+      }
+
+      .chip.p1 {
+        background: var(--p1);
+      }
+
+      .chip.p2 {
+        background: var(--p2);
+      }
+
+      .chip.tr {
+        background: var(--tr);
+        color: var(--navy);
+      }
+
+      .chip.no {
+        background: var(--no);
+      }
+
+      .m-card blockquote {
+        font-style: italic;
+        font-size: 16px;
+        line-height: 1.45;
+        margin-top: auto;
+      }
+
+      .m-square {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        flex: 1;
+        aspect-ratio: 1 / 1;
+        background: #fff;
+        border: 3px solid var(--navy);
+        padding: 0.9rem;
+        min-height: 0;
+      }
+
+      .formats {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        grid-template-rows: auto auto;
+        align-content: start;
+        gap: 0.5rem;
+        flex: 1;
+        min-height: 0;
+      }
+
+      .fmt {
+        background: #fff;
+        border: 1px solid #c9cce0;
+        padding: 0.45rem 0.5rem;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .fmt h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 15px;
+        font-weight: 800;
+        margin-bottom: 0.3rem;
+      }
+
+      .fmt h3 span {
+        background: var(--navy);
+        color: #fff;
+        font-size: 12px;
+        padding: 0.05rem 0.3rem;
+      }
+
+      .fmt svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .fmt .cap {
+        font-size: 12px;
+        color: #555;
+        margin-top: 0.25rem;
+      }
+
+      .fmt.nlm {
+        grid-row: span 2;
+        display: flex;
+        flex-direction: column;
+      }
+
+      pre.code {
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        padding: 0.4rem 0.5rem 0.55rem;
+        background: #14172d;
+        color: #d7f5c9;
+        font-family: var(--mono);
+        font-size: 13px;
+        line-height: 1.3;
+        overflow: auto;
+      }
+
+      pre.code .k {
+        color: var(--yellow);
+      }
+
+      .m-arrow {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.9rem 0;
+      }
+
+      .m-arrow svg {
+        display: block;
+      }
+
+      .tok {
+        background: var(--navy);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 0.25rem 0.6rem;
+        text-align: center;
+      }
+
+      .archsvg {
+        display: block;
+        width: 100%;
+        height: auto;
+        font-family: var(--sans);
+      }
+
+      .m-legend {
+        font-size: 16px;
+        line-height: 1.45;
+        color: #3a3f5c;
+        margin-top: 0.9rem;
+        max-width: 78ch;
+      }
+
+      .noscript {
+        margin-top: 1.2rem;
+        font-size: 16px;
+      }
+
+      .site-footer {
+        background: var(--navy);
+        color: #fff;
+        padding: 1.1rem 0;
+        font-size: 16px;
+      }
+
+      .site-footer :focus-visible {
+        outline-color: var(--yellow);
+      }
+
+      .site-footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.6rem 2rem;
+      }
+
+      @media (max-width: 720px) {
+        .m-top {
+          grid-template-columns: 1fr;
+          gap: 0;
         }
 
-        .author + .author::before {
-          margin: 0 0.2rem;
+        .m-square {
+          aspect-ratio: auto;
+        }
+
+        .m-card blockquote {
+          margin-top: 0.4rem;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .row {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 0.3rem;
+        }
+
+        .tag {
+          width: auto;
+          text-align: left;
+        }
+
+        .dots {
+          margin-left: 0;
+        }
+
+        .site-footer .wrap {
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .slide {
+          animation: none;
+        }
+
+        .btn:active,
+        .nav-btn:active {
+          transform: none;
         }
       }
     </style>
   </head>
   <body>
-    <main>
-      <header>
-        <p class="eyebrow">Research paper</p>
+    <header class="site-header">
+      <div class="wrap">
         <h1>Text-to-Music Models for Chiptune Video Game Music Generation</h1>
-      </header>
+        <p class="authors">
+          <span>Igor Varejão<sup>♯♪</sup></span>
+          <span>Felipe Marra<sup>♭♪</sup></span>
+          <span>João Carlos Santana Silveira<sup>♯</sup></span>
+          <span>Lucas N. Ferreira<sup>♯</sup></span>
+        </p>
+        <div class="affil">
+          <span><sup>♯</sup> Departamento de Ciência da Computação, UFMG – Belo Horizonte, MG, Brazil</span>
+          <span><sup>♭</sup> Departamento de Informática, UFV – Viçosa, MG, Brazil</span>
+          <span><sup>♪</sup> Shared first authorship</span>
+        </div>
+        <div class="links">
+          <span class="badge" title="2nd Latin American Music Information Retrieval Workshop">LAMIR 2026</span>
+          <a class="btn" href="https://arxiv.org/abs/2611.38394" target="_blank" rel="noopener">Paper</a>
+          <a class="btn" href="https://github.com/ivarejao/nes-music-gen" target="_blank" rel="noopener">Code</a>
+        </div>
+      </div>
+    </header>
 
-      <section class="authors" aria-label="Authors">
-        <span class="author">
-          Igor Mattos dos Santos Varejão<sup>♯ ♪</sup>
-        </span>
-        <span class="author">
-          Felipe Ferreira Marra<sup>♭ ♪</sup>
-        </span>
-        <span class="author">
-          João Carlos Santana Silveira<sup>♯</sup>
-        </span>
-        <span class="author">
-          <strong>Lucas Nascimento Ferreira<sup>♯</sup></strong>
-        </span>
+    <svg class="pixels" viewBox="0 0 900 8" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="0" y="0" width="225" height="8" fill="#e4572e"/><rect x="225" y="0" width="225" height="8" fill="#2e86ab"/><rect x="450" y="0" width="225" height="8" fill="#3bb273"/><rect x="675" y="0" width="225" height="8" fill="#7d5ba6"/>
+      <rect x="0" y="0" width="8" height="8" fill="#ba4725"/><rect x="16" y="0" width="8" height="8" fill="#ba4725"/><rect x="32" y="0" width="8" height="8" fill="#ba4725"/><rect x="48" y="0" width="8" height="8" fill="#ba4725"/><rect x="64" y="0" width="8" height="8" fill="#ba4725"/><rect x="80" y="0" width="8" height="8" fill="#ba4725"/><rect x="96" y="0" width="8" height="8" fill="#ba4725"/><rect x="112" y="0" width="8" height="8" fill="#ba4725"/><rect x="128" y="0" width="8" height="8" fill="#ba4725"/><rect x="144" y="0" width="8" height="8" fill="#ba4725"/><rect x="160" y="0" width="8" height="8" fill="#ba4725"/><rect x="176" y="0" width="8" height="8" fill="#ba4725"/><rect x="192" y="0" width="8" height="8" fill="#ba4725"/><rect x="208" y="0" width="8" height="8" fill="#ba4725"/><rect x="224" y="0" width="1" height="8" fill="#ba4725"/><rect x="225" y="0" width="7" height="8" fill="#266e8c"/><rect x="240" y="0" width="8" height="8" fill="#266e8c"/><rect x="256" y="0" width="8" height="8" fill="#266e8c"/><rect x="272" y="0" width="8" height="8" fill="#266e8c"/><rect x="288" y="0" width="8" height="8" fill="#266e8c"/><rect x="304" y="0" width="8" height="8" fill="#266e8c"/><rect x="320" y="0" width="8" height="8" fill="#266e8c"/><rect x="336" y="0" width="8" height="8" fill="#266e8c"/><rect x="352" y="0" width="8" height="8" fill="#266e8c"/><rect x="368" y="0" width="8" height="8" fill="#266e8c"/><rect x="384" y="0" width="8" height="8" fill="#266e8c"/><rect x="400" y="0" width="8" height="8" fill="#266e8c"/><rect x="416" y="0" width="8" height="8" fill="#266e8c"/><rect x="432" y="0" width="8" height="8" fill="#266e8c"/><rect x="448" y="0" width="2" height="8" fill="#266e8c"/><rect x="450" y="0" width="6" height="8" fill="#30925e"/><rect x="464" y="0" width="8" height="8" fill="#30925e"/><rect x="480" y="0" width="8" height="8" fill="#30925e"/><rect x="496" y="0" width="8" height="8" fill="#30925e"/><rect x="512" y="0" width="8" height="8" fill="#30925e"/><rect x="528" y="0" width="8" height="8" fill="#30925e"/><rect x="544" y="0" width="8" height="8" fill="#30925e"/><rect x="560" y="0" width="8" height="8" fill="#30925e"/><rect x="576" y="0" width="8" height="8" fill="#30925e"/><rect x="592" y="0" width="8" height="8" fill="#30925e"/><rect x="608" y="0" width="8" height="8" fill="#30925e"/><rect x="624" y="0" width="8" height="8" fill="#30925e"/><rect x="640" y="0" width="8" height="8" fill="#30925e"/><rect x="656" y="0" width="8" height="8" fill="#30925e"/><rect x="672" y="0" width="3" height="8" fill="#30925e"/><rect x="675" y="0" width="5" height="8" fill="#664b88"/><rect x="688" y="0" width="8" height="8" fill="#664b88"/><rect x="704" y="0" width="8" height="8" fill="#664b88"/><rect x="720" y="0" width="8" height="8" fill="#664b88"/><rect x="736" y="0" width="8" height="8" fill="#664b88"/><rect x="752" y="0" width="8" height="8" fill="#664b88"/><rect x="768" y="0" width="8" height="8" fill="#664b88"/><rect x="784" y="0" width="8" height="8" fill="#664b88"/><rect x="800" y="0" width="8" height="8" fill="#664b88"/><rect x="816" y="0" width="8" height="8" fill="#664b88"/><rect x="832" y="0" width="8" height="8" fill="#664b88"/><rect x="848" y="0" width="8" height="8" fill="#664b88"/><rect x="864" y="0" width="8" height="8" fill="#664b88"/><rect x="880" y="0" width="8" height="8" fill="#664b88"/><rect x="896" y="0" width="4" height="8" fill="#664b88"/>
+    </svg>
+
+    <main class="wrap">
+      <section class="yellow" aria-labelledby="overview-title">
+        <h2 id="overview-title">Overview</h2>
+        <p>We investigate text-to-music models in the context of chiptune video game music, annotating the NES-MDB dataset with textual descriptions and building three encoder-decoder transformer models, one for each music representation: audio, MIDI, and NLM.</p>
       </section>
 
-      <section class="affiliations" aria-label="Affiliations and contact">
-        <p>
-          <span class="affiliation-mark">♯</span>
-          Departamento de Ciência da Computação, UFMG — Belo Horizonte, MG,
-          Brazil
-        </p>
-        <p>
-          <span class="affiliation-mark">♭</span>
-          Departamento de Informática, UFV — Viçosa, MG, Brazil
-        </p>
-        <p class="shared-authorship">
-          <sup>♪</sup> Shared first authorship
-        </p>
-        <p class="contact">
-          <a href="mailto:igor.varejao@dcc.ufmg.br">igor.varejao@dcc.ufmg.br</a>,
-          <a href="mailto:joaocarlossantana@dcc.ufmg.br">joaocarlossantana@dcc.ufmg.br</a>,
-          <a href="mailto:lferreira@dcc.ufmg.br">lferreira@dcc.ufmg.br</a>,
-          <a href="mailto:felipe.marra@ufv.br">felipe.marra@ufv.br</a>
-        </p>
+      <div class="tabs" role="tablist" aria-label="Page sections">
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-samples"
+          aria-controls="panel-samples"
+          aria-selected="true"
+        >Samples</button>
+        <button
+          class="tab"
+          type="button"
+          role="tab"
+          id="tab-methodology"
+          aria-controls="panel-methodology"
+          aria-selected="false"
+          tabindex="-1"
+        >Proposed methodology</button>
+      </div>
+
+      <section
+        id="panel-samples"
+        role="tabpanel"
+        aria-labelledby="tab-samples"
+        tabindex="0"
+      >
+        <p class="lede">One test-set track per game. Compare the ground truth with the output of each model, generated from the track's text description.</p>
+
+        <div id="carousel">
+          <div id="slides"></div>
+          <div class="controls" id="carousel-controls">
+            <button class="nav-btn" type="button" id="prev" aria-label="Previous track">&#8592;</button>
+            <button class="nav-btn" type="button" id="next" aria-label="Next track">&#8594;</button>
+            <span class="counter" id="counter" aria-live="polite"></span>
+            <div class="dots" id="dots"></div>
+          </div>
+        </div>
+
+        <p class="empty" id="samples-empty" hidden>No samples found. Run python3 scripts/build_site_samples.py.</p>
+
+        <noscript>
+          <p class="noscript">The sample player needs JavaScript enabled.</p>
+        </noscript>
+      </section>
+
+      <section
+        id="panel-methodology"
+        role="tabpanel"
+        aria-labelledby="tab-methodology"
+        tabindex="0"
+        hidden
+      >
+        <div class="method">
+          <p class="lede">Each NES-MDB piece is paired with a generated text description. The description is tokenized and encoded by a frozen T5 encoder; the target representation (MIDI, NLM or audio) is tokenized and generated by a transformer decoder through cross-attention.</p>
+
+          <div class="m-top">
+            <div class="m-col">
+              <div class="m-card">
+                <h3 class="m-h">Text description</h3>
+                <h4 class="m-example">Example: "Cantina" — <i>Star Wars: The Empire Strikes Back</i></h4>
+                <div class="chips">
+                  <span class="chip game">NES</span><span class="chip game">Star Wars: The Empire Strikes Back</span><span class="chip game">Action platformer</span><span class="chip">Short fragment</span><span class="chip p1">Pulse 1</span><span class="chip p2">Pulse 2</span><span class="chip tr">Triangle</span><span class="chip no">Noise</span><span class="chip">D minor</span><span class="chip">120 BPM</span><span class="chip">4/4</span><span class="chip">13 s</span>
+                </div>
+                <blockquote>"This is a short fragment of music from the game "StarWars: The Empire Strikes Back" on the NES console. The game genre is an action platformer. The music is composed of pulse waves 1 and 2, a triangle wave, and noise percussive. The key is D minor. The tempo is moderate, at 120 beats per minute. The time signature is 4/4. The duration of the piece is 13 seconds."</blockquote>
+              </div>
+              <div class="m-arrow">
+                <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true" focusable="false">
+                  <line x1="13" y1="0" x2="13" y2="23" stroke="#1b1f3b" stroke-width="4"/>
+                  <polygon points="3,20 13,33 23,20" fill="#1b1f3b"/>
+                </svg>
+                <span class="tok">T5 tokenizer</span>
+              </div>
+            </div>
+
+            <div class="m-col">
+              <div class="m-square">
+                <h3 class="m-h">Input representation</h3>
+                <div class="formats">
+                  <div class="fmt">
+                    <h3><span>a</span>MIDI</h3>
+                    <svg viewBox="0 0 600 230" role="img" aria-label="MIDI piano roll">
+                      <g font-family="Arial" font-size="20" font-weight="700">
+                        <text x="4" y="40" fill="#e4572e">P1</text><text x="4" y="95" fill="#2e86ab">P2</text>
+                        <text x="4" y="150" fill="#3bb273">TR</text><text x="4" y="205" fill="#7d5ba6">NO</text>
+                      </g>
+                      <g stroke="#e3e5ef" stroke-width="2"><line x1="50" y1="57" x2="600" y2="57"/><line x1="50" y1="112" x2="600" y2="112"/><line x1="50" y1="167" x2="600" y2="167"/></g>
+                      <g fill="#e4572e">
+                        <rect x="55" y="34" width="30" height="9"/><rect x="88" y="26" width="30" height="9"/><rect x="121" y="18" width="60" height="9"/><rect x="184" y="26" width="30" height="9"/><rect x="217" y="34" width="30" height="9"/><rect x="250" y="42" width="60" height="9"/><rect x="313" y="34" width="30" height="9"/><rect x="346" y="18" width="30" height="9"/><rect x="379" y="10" width="62" height="9"/><rect x="444" y="18" width="30" height="9"/><rect x="477" y="26" width="30" height="9"/><rect x="510" y="34" width="85" height="9"/>
+                      </g>
+                      <g fill="#2e86ab">
+                        <rect x="55" y="92" width="62" height="9"/><rect x="121" y="84" width="62" height="9"/><rect x="186" y="92" width="62" height="9"/><rect x="250" y="98" width="62" height="9"/><rect x="315" y="84" width="62" height="9"/><rect x="379" y="76" width="62" height="9"/><rect x="444" y="84" width="62" height="9"/><rect x="510" y="92" width="85" height="9"/>
+                      </g>
+                      <g fill="#3bb273">
+                        <rect x="55" y="150" width="124" height="9"/><rect x="186" y="142" width="124" height="9"/><rect x="315" y="138" width="124" height="9"/><rect x="444" y="150" width="150" height="9"/>
+                      </g>
+                      <g fill="#7d5ba6">
+                        <rect x="55" y="196" width="12" height="9"/><rect x="88" y="186" width="12" height="9"/><rect x="121" y="196" width="12" height="9"/><rect x="154" y="186" width="12" height="9"/><rect x="186" y="196" width="12" height="9"/><rect x="219" y="186" width="12" height="9"/><rect x="250" y="196" width="12" height="9"/><rect x="283" y="186" width="12" height="9"/><rect x="315" y="196" width="12" height="9"/><rect x="348" y="186" width="12" height="9"/><rect x="379" y="196" width="12" height="9"/><rect x="412" y="186" width="12" height="9"/><rect x="444" y="196" width="12" height="9"/><rect x="477" y="186" width="12" height="9"/><rect x="510" y="196" width="12" height="9"/><rect x="543" y="186" width="12" height="9"/>
+                      </g>
+                    </svg>
+                    <div class="cap">Symbolic notes per synth channel</div>
+                  </div>
+                  <div class="fmt nlm">
+                    <h3><span>b</span>NLM</h3>
+<pre class="code"><span class="k">clock</span>,1789773
+fc_mo,0
+ch_no,1
+ch_tr,1
+ch_p2,1
+ch_p1,1
+<span class="k">w</span>,13
+tr_lr,66
+tr_tl,172
+<span class="k">w</span>,1
+tr_th,1
+p1_du,2
+p1_vo,15
+…</pre>
+                    <div class="cap">Timestamped synth-register instructions (<i>function,value</i>)</div>
+                  </div>
+                  <div class="fmt">
+                    <h3><span>c</span>Audio</h3>
+                    <svg viewBox="0 0 600 150" role="img" aria-label="Audio waveform">
+                      <line x1="0" y1="75" x2="600" y2="75" stroke="#c9cce0" stroke-width="2"/>
+                      <polyline fill="none" stroke="#1b1f3b" stroke-width="3" points="0,75 10,75 10,30 25,30 25,120 40,120 40,30 55,30 55,120 70,120 70,40 82,40 82,110 94,110 94,40 106,40 106,110 118,110 118,22 128,22 128,128 138,128 138,22 148,22 148,128 158,128 158,50 175,50 175,100 192,100 192,50 209,50 209,100 226,100 226,26 236,26 236,124 246,124 246,26 256,26 256,124 266,124 266,36 280,36 280,114 294,114 294,36 308,36 308,114 322,114 322,20 330,20 330,130 338,130 338,20 346,20 346,130 354,130 354,46 370,46 370,104 386,104 386,46 402,46 402,104 418,104 418,28 430,28 430,122 442,122 442,28 454,28 454,122 466,122 466,38 480,38 480,112 494,112 494,38 508,38 508,112 522,112 522,24 532,24 532,126 542,126 542,24 552,24 552,126 562,126 562,55 580,55 580,95 600,95"/>
+                    </svg>
+                    <div class="cap">Rendered 44.1 kHz audio signal</div>
+                  </div>
+                </div>
+              </div>
+              <div class="m-arrow">
+                <svg width="26" height="34" viewBox="0 0 26 34" aria-hidden="true" focusable="false">
+                  <line x1="13" y1="0" x2="13" y2="23" stroke="#1b1f3b" stroke-width="4"/>
+                  <polygon points="3,20 13,33 23,20" fill="#1b1f3b"/>
+                </svg>
+                <span class="tok">MIDI-GPT · BPE · DAC tokenizer</span>
+              </div>
+            </div>
+          </div>
+
+          <svg class="archsvg" viewBox="0 60 1000 530" width="100%" role="img" aria-label="Chiptune text-to-music architecture: a frozen T5 encoder and tokenized input representations feed a transformer decoder through cross-attention, which generates MIDI, NLM or audio tokens.">
+            <defs>
+              <marker id="arch-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b1f3b"/></marker>
+            </defs>
+
+            <polygon points="45,72 435,72 380,165 100,165" fill="#dfe7f5" stroke="#1b1f3b" stroke-width="4"/>
+            <text x="240" y="130" font-size="34" font-weight="800" text-anchor="middle" fill="#1b1f3b">T5 Encoder ❄️</text>
+
+            <g stroke="#1b1f3b" stroke-width="3">
+              <rect x="618" y="82" width="52" height="52" fill="#e4572e"/>
+              <rect x="682" y="82" width="52" height="52" fill="#2e86ab"/>
+              <rect x="746" y="82" width="52" height="52" fill="#3bb273"/>
+              <rect x="850" y="82" width="52" height="52" fill="#7d5ba6"/>
+            </g>
+            <g font-size="26" font-style="italic" font-weight="700" fill="#fff" text-anchor="middle">
+              <text x="644" y="117">x<tspan font-size="17" dy="6">1</tspan></text>
+              <text x="708" y="117">x<tspan font-size="17" dy="6">2</tspan></text>
+              <text x="772" y="117">x<tspan font-size="17" dy="6">3</tspan></text>
+              <text x="876" y="117">x<tspan font-size="17" dy="6">T</tspan></text>
+            </g>
+            <text x="824" y="116" font-size="30" font-weight="800" text-anchor="middle" fill="#1b1f3b">...</text>
+            <text x="760" y="161" font-size="26" font-weight="700" text-anchor="middle" fill="#1b1f3b">Input tokens</text>
+
+            <rect x="40" y="200" width="920" height="144" rx="12" fill="#e6e8f3" stroke="#1b1f3b" stroke-width="5"/>
+            <g stroke="#1b1f3b" stroke-width="4" fill="none" marker-end="url(#arch-ah)">
+              <path d="M240,165 C240,205 430,190 482,222"/>
+              <path d="M760,168 C760,205 570,190 518,222"/>
+            </g>
+            <circle cx="500" cy="240" r="22" fill="#ffd84d" stroke="#1b1f3b" stroke-width="4"/>
+            <path d="M487,227 L513,253 M513,227 L487,253" stroke="#1b1f3b" stroke-width="5" stroke-linecap="round"/>
+            <text x="536" y="250" font-size="24" font-style="italic" fill="#1b1f3b">cross-attention</text>
+            <text x="500" y="298" font-size="34" font-weight="800" text-anchor="middle" fill="#1b1f3b">Transformer Decoder</text>
+            <text x="500" y="332" font-size="26" text-anchor="middle" fill="#1b1f3b">12 layers · 16 heads · d = 1024</text>
+
+            <g stroke="#1b1f3b" stroke-width="4" fill="none">
+              <line x1="500" y1="344" x2="500" y2="362"/>
+              <line x1="170" y1="364" x2="775" y2="364"/>
+            </g>
+            <g stroke="#1b1f3b" stroke-width="4" marker-end="url(#arch-ah)">
+              <line x1="170" y1="364" x2="170" y2="384"/>
+              <line x1="445" y1="364" x2="445" y2="384"/>
+              <line x1="775" y1="364" x2="775" y2="384"/>
+            </g>
+
+            <g stroke="#1b1f3b" stroke-width="3" fill="#fff">
+              <rect x="40" y="388" width="260" height="200"/>
+              <rect x="320" y="388" width="250" height="200"/>
+              <rect x="590" y="388" width="370" height="200"/>
+            </g>
+            <rect x="40" y="388" width="260" height="14" fill="#e4572e"/>
+            <rect x="320" y="388" width="250" height="14" fill="#3bb273"/>
+            <rect x="590" y="388" width="370" height="14" fill="#2e86ab"/>
+            <g font-size="32" font-weight="800" text-anchor="middle" fill="#1b1f3b">
+              <text x="170" y="440">MIDI</text>
+              <text x="445" y="440">NLM</text>
+              <text x="775" y="440">Audio</text>
+            </g>
+            <g font-size="25" text-anchor="middle" fill="#1b1f3b">
+              <text x="170" y="476">MIDI-GPT</text>
+              <text x="170" y="507">multi-track tokens</text>
+              <text x="170" y="538">(565)</text>
+              <text x="445" y="476">BPE tokens</text>
+              <text x="445" y="507">(565)</text>
+              <text x="775" y="476">4 of 9 DAC codebooks,</text>
+              <text x="775" y="507">delay pattern (1027 each)</text>
+              <text x="775" y="548">2 versions: <tspan font-weight="800">Scratch</tspan> &amp;</text>
+              <text x="775" y="579"><tspan font-weight="800">Pre</tspan>-trained on MTG-Jamendo</text>
+            </g>
+            <line x1="610" y1="519" x2="940" y2="519" stroke="#1b1f3b" stroke-width="2" stroke-dasharray="6 5"/>
+          </svg>
+
+          <p class="m-legend">MIDI, NLM and Audio are trained as three separate models; the audio model has two versions (Scratch and Pre-trained on MTG-Jamendo).</p>
+        </div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>2nd Latin American Music Information Retrieval (LAMIR) Workshop</span>
+        <span>December 15-17, 2026 • Belo Horizonte, MG, Brazil</span>
+      </div>
+    </footer>
+
+    <script src="static/samples.js"></script>
+    <script>
+      (function () {
+        "use strict";
+
+        var doc = document;
+
+        function pauseAll() {
+          var audios = doc.querySelectorAll("audio");
+          for (var i = 0; i < audios.length; i++) {
+            audios[i].pause();
+          }
+        }
+
+        doc.addEventListener(
+          "play",
+          function (event) {
+            var audios = doc.querySelectorAll("audio");
+            for (var i = 0; i < audios.length; i++) {
+              if (audios[i] !== event.target) {
+                audios[i].pause();
+              }
+            }
+          },
+          true
+        );
+
+        var samples = Array.isArray(window.SAMPLES) ? window.SAMPLES : [];
+        var slidesEl = doc.getElementById("slides");
+        var dotsEl = doc.getElementById("dots");
+        var counterEl = doc.getElementById("counter");
+        var carousel = doc.getElementById("carousel");
+        var emptyEl = doc.getElementById("samples-empty");
+        var slides = [];
+        var dotBtns = [];
+        var index = 0;
+
+        var ROWS = [
+          { key: "real", label: "Ground truth", cls: "tag" },
+          { key: "audio_scratch", label: "Audio Scratch", cls: "tag tag-p2" },
+          { key: "audio_pre_train", label: "Audio Pre-trained", cls: "tag tag-p2" },
+          { key: "midi", label: "MIDI", cls: "tag tag-p1" },
+          { key: "nlm", label: "NLM", cls: "tag tag-tr" }
+        ];
+
+        function el(tag, cls, text) {
+          var node = doc.createElement(tag);
+          if (cls) {
+            node.className = cls;
+          }
+          if (text !== undefined && text !== null) {
+            node.textContent = text;
+          }
+          return node;
+        }
+
+        function buildCard(sample, i) {
+          var card = el("article", "slide");
+          card.id = "sample-" + i;
+          card.setAttribute("aria-roledescription", "slide");
+          card.setAttribute("aria-label", i + 1 + " of " + samples.length);
+
+          var heading = el("h3");
+          heading.appendChild(doc.createTextNode(sample.title + " — "));
+          heading.appendChild(el("i", null, sample.game));
+          card.appendChild(heading);
+
+          if (typeof sample.duration === "number" && isFinite(sample.duration)) {
+            card.appendChild(el("p", "meta", sample.duration.toFixed(1) + " s"));
+          }
+
+          var coverWrap = el("div", "cover-wrap");
+          if (sample.cover) {
+            var img = doc.createElement("img");
+            img.className = "cover";
+            img.src = sample.cover;
+            img.alt = "Cover of " + sample.game;
+            img.loading = "lazy";
+            coverWrap.appendChild(img);
+          } else {
+            coverWrap.appendChild(el("div", "cover-ph", sample.game));
+          }
+          card.appendChild(coverWrap);
+
+          var rows = el("div", "rows");
+          ROWS.forEach(function (row, rowIndex) {
+            if (rowIndex === 1) {
+              rows.appendChild(el("hr", "rule"));
+              rows.appendChild(el("p", "rows-title", "Model outputs"));
+            }
+            var wrap = el("div", "row");
+            wrap.appendChild(el("span", row.cls, row.label));
+            var audio = doc.createElement("audio");
+            audio.controls = true;
+            audio.preload = "none";
+            audio.src = sample.audio[row.key];
+            audio.setAttribute(
+              "aria-label",
+              row.label + " — " + sample.title + " (" + sample.game + ")"
+            );
+            wrap.appendChild(audio);
+            rows.appendChild(wrap);
+          });
+          card.appendChild(rows);
+
+          return card;
+        }
+
+        function render() {
+          for (var i = 0; i < slides.length; i++) {
+            slides[i].hidden = i !== index;
+          }
+          for (var j = 0; j < dotBtns.length; j++) {
+            if (j === index) {
+              dotBtns[j].setAttribute("aria-current", "true");
+            } else {
+              dotBtns[j].removeAttribute("aria-current");
+            }
+          }
+          counterEl.textContent = index + 1 + " / " + samples.length;
+        }
+
+        function go(delta) {
+          if (!samples.length) {
+            return;
+          }
+          pauseAll();
+          index = (index + delta + samples.length) % samples.length;
+          render();
+        }
+
+        if (!samples.length) {
+          carousel.hidden = true;
+          emptyEl.hidden = false;
+        } else {
+          samples.forEach(function (sample, i) {
+            var card = buildCard(sample, i);
+            slides.push(card);
+            slidesEl.appendChild(card);
+
+            var dot = el("button", "dot");
+            dot.type = "button";
+            dot.setAttribute("aria-label", sample.game);
+            dot.addEventListener("click", function () {
+              if (i === index) {
+                return;
+              }
+              pauseAll();
+              index = i;
+              render();
+            });
+            dotBtns.push(dot);
+            dotsEl.appendChild(dot);
+          });
+
+          doc.getElementById("prev").addEventListener("click", function () {
+            go(-1);
+          });
+          doc.getElementById("next").addEventListener("click", function () {
+            go(1);
+          });
+
+          carousel.addEventListener("keydown", function (event) {
+            if (event.target && event.target.tagName === "AUDIO") {
+              return;
+            }
+            if (event.key === "ArrowLeft") {
+              event.preventDefault();
+              go(-1);
+            } else if (event.key === "ArrowRight") {
+              event.preventDefault();
+              go(1);
+            }
+          });
+
+          render();
+        }
+
+        var tabs = Array.prototype.slice.call(doc.querySelectorAll('[role="tab"]'));
+        var panels = tabs.map(function (tab) {
+          return doc.getElementById(tab.getAttribute("aria-controls"));
+        });
+
+        function selectTab(name, updateHash) {
+          pauseAll();
+          tabs.forEach(function (tab, i) {
+            var active = tab.id === "tab-" + name;
+            tab.setAttribute("aria-selected", active ? "true" : "false");
+            tab.tabIndex = active ? 0 : -1;
+            panels[i].hidden = !active;
+          });
+          if (updateHash) {
+            try {
+              history.replaceState(null, "", "#" + name);
+            } catch (error) {
+              location.hash = name;
+            }
+          }
+        }
+
+        function hashName() {
+          return location.hash.replace(/^#/, "") === "methodology"
+            ? "methodology"
+            : "samples";
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener("click", function () {
+            selectTab(tab.id.replace("tab-", ""), true);
+          });
+          tab.addEventListener("keydown", function (event) {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+              return;
+            }
+            event.preventDefault();
+            var i = tabs.indexOf(tab);
+            var step = event.key === "ArrowRight" ? 1 : tabs.length - 1;
+            var next = tabs[(i + step) % tabs.length];
+            next.focus();
+            selectTab(next.id.replace("tab-", ""), true);
+          });
+        });
+
+        window.addEventListener("hashchange", function () {
+          selectTab(hashName(), false);
+        });
+
+        selectTab(hashName(), true);
+      })();
+    </script>
   </body>
 </html>

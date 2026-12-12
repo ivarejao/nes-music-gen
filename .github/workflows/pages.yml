@@ -6,6 +6,7 @@ on:
       - gh-pages
     paths:
       - index.html
+      - static/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -31,10 +32,12 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Assemble site
+        run: mkdir -p _site && cp -r index.html static _site/
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v4
         with:
-          path: index.html
+          path: _site
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
